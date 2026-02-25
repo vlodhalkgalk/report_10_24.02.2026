@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Еженедельный отчёт для Совета директоров</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b4e 100%);
+            color: #fff;
+            padding: 40px 30px;
+            line-height: 1.5;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #8b5cf6;
+        }
+        
+        .logo { width: 180px; height: auto; margin-bottom: 30px; }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+        
+        .header .date { font-size: 16px; color: #c4b5fd; font-weight: 400; letter-spacing: 1px; }
+        
+        .section {
+            background: rgba(139, 92, 246, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #a78bfa;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.4);
+        }
+        
+        .subsection { margin-bottom: 25px; }
+        .subsection:last-child { margin-bottom: 0; }
+        
+        .subsection-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #c4b5fd;
+            margin-bottom: 12px;
+            background: rgba(139, 92, 246, 0.15);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .item { padding: 8px 0; font-size: 15px; color: #e9d5ff; margin-left: 15px; }
+        .highlight { color: #fff; font-weight: 600; }
+        
+        .metric {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(139, 92, 246, 0.2);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #a78bfa;
+            margin: 3px 3px 3px 0;
+            font-size: 14px;
+        }
+        
+        .status-negative { color: #f87171; }
+        .positive { color: #34d399; }
+        .negative { color: #f87171; }
+        .red-alert { color: #f87171; font-weight: 700; }
+        
+        .financial-summary {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid #8b5cf6;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .financial-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            font-size: 15px;
+        }
+        
+        .financial-row:last-child { border-bottom: none; }
+        .financial-label { font-weight: 500; color: #c4b5fd; }
+        .financial-value { font-weight: 700; font-size: 18px; }
+        
+        .total-row {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 18px !important;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+        
+        .total-row .financial-label { font-size: 17px; color: #a78bfa; font-weight: 600; }
+        .total-row .financial-value { font-size: 22px; }
+        
+        .event-card {
+            background: rgba(139, 92, 246, 0.12);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-left: 3px solid #8b5cf6;
+        }
+        
+        .event-date { color: #a78bfa; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+        .event-title { color: #fff; font-weight: 600; font-size: 16px; }
+        .event-desc { color: #c4b5fd; font-size: 14px; margin-top: 5px; line-height: 1.4; }
+        
+        .info-box {
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 3px solid #8b5cf6;
+            font-size: 14px;
+            color: #c4b5fd;
+        }
+        
+        .project-card {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 3px solid #a78bfa;
+        }
+        
+        .project-name { color: #fff; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+        .project-desc { color: #c4b5fd; font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+        .project-link { font-size: 13px; }
+        
+        a { color: #a78bfa; text-decoration: none; }
+        a:hover { color: #c4b5fd; text-decoration: underline; }
+        
+        @media (max-width: 968px) {
+            .header h1 { font-size: 36px; }
+            body { padding: 30px 15px; }
+            .section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://raw.githubusercontent.com/vlodhalkgalk/SD_photo/3213a11178e5004952bf6194ec1a29b92597d1a6/%D0%BB%D0%BE%D0%B3%D0%BE%202.png" alt="Логотип" class="logo">
+            <h1>Еженедельный отчёт</h1>
+            <div class="date">для Совета директоров • 10.02.2026 – 24.02.2026</div>
+        </div>
+
+        <!-- ПРОЕКТНЫЙ ОФИС -->
+        <div class="section">
+            <h2 class="section-title">Проектный офис</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Pipeline</h3>
+                <div class="item">Новых проектов <span class="metric">10</span></div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Pre-scoring</h3>
+                
+                <div class="project-card">
+                    <div class="project-name">Тулбокс</div>
+                    <div class="project-desc">Сеть автоматизированных боксов для краткосрочной аренды бытовых электроинструментов и техники для дома через мобильное приложение</div>
+                    <div class="item">Инвестиционный запрос <span class="metric">от 20 млн ₽</span> (на запуск 30–50 точек сети)</div>
+                    <div class="project-link">Материалы: <a href="https://drive.google.com/file/d/1r--N4pmpgNmRnIKETeBDY8jUxG-YRnPe/view?usp=sharing" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-name">Fly Padel (Океания)</div>
+                    <div class="project-desc">Строительство падел-клуба премиального уровня на 10 кортов в Москве рядом с ТЦ «Океания»</div>
+                    <div class="item">Инвестиционный запрос <span class="metric">130 млн ₽</span> (общий бюджет проекта 417 млн ₽ с учетом банковского кредита)</div>
+                    <div class="project-link">Материалы: <a href="https://drive.google.com/file/d/1y16Wg1ihk9jNFMb4ayzn4UGu6uASDA0s/view?usp=sharing" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-name">Торгово-складской комплекс (Гомель)</div>
+                    <div class="project-desc">Готовый арендный бизнес (ГАБ), представляющий собой комплекс с автомойкой самообслуживания в Беларуси. Активы: участок 4,3 га, арендопригодная площадь более 10 700 кв.м.; 95% площадей занимает якорный арендатор Wildberries</div>
+                    <div class="item">Инвестиционный запрос <span class="metric">2 880 000 EUR</span></div>
+                    <div class="project-link">Материалы: <a href="https://drive.google.com/file/d/1lWiWYwIbCeM9yQ_T1IQ3iCRH0ewq7Kx2/view?usp=sharing" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-name">AVCC (AI Video Creators Community)</div>
+                    <div class="project-desc">Социальная сеть и маркетплейс для создателей ИИ-видеоконтента. Проект объединяет обучение, сообщество и платформу для заработка на генеративном видео</div>
+                    <div class="item">Инвестиционный запрос <span class="metric">$200 000</span> (Bridge round)</div>
+                    <div class="project-link">Материалы: <a href="https://social-network-marketpla-w997pa6.gamma.site/" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-name">Склады Шеринг</div>
+                    <div class="project-desc">Проект по предоставлению качественных складских площадей для малого и среднего бизнеса</div>
+                    <div class="project-link">Материалы: <a href="https://drive.google.com/file/d/1gkIKeGN3ewa4G4JBmBO3hg-PZAyBeWuE/view?usp=sharing" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-name">Bejure</div>
+                    <div class="project-desc">Онлайн-сервис для автоматизации и управления юридическими процессами и документооборотом компаний</div>
+                    <div class="item">Инвестиционный запрос <span class="metric">50 млн ₽</span></div>
+                    <div class="project-link">Материалы: <a href="https://drive.google.com/file/d/1acN_EUpgtsV2KS2NS4vsGuq3OX8zUkpA/view?usp=sharing" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-name">SelfCarWash</div>
+                    <div class="project-desc">Сеть автомоек самообслуживания на Бали</div>
+                    <div class="item">Инвестиционный запрос <span class="metric">от $100 000</span></div>
+                    <div class="project-link">Материалы: <a href="https://drive.google.com/file/d/1cM50bapYgRZ_S9DSJ-D_Hfeha1XUCJHZ/view?usp=sharing" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-name">ELMT</div>
+                    <div class="project-desc">Производитель косметической продукции</div>
+                    <div class="item">Инвестиционный запрос <span class="metric">20 млн ₽</span></div>
+                    <div class="project-link">Материалы: <a href="https://drive.google.com/file/d/1Ul2G36vk1oPHSRRVz4FWyPf3X_idiXR4/view?usp=sharing" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-name">Visiology (повторное рассмотрение)</div>
+                    <div class="project-desc">Приобретение доли в аналитической платформе</div>
+                    <div class="item">Инвестиционный запрос <span class="metric">200 млн ₽</span></div>
+                    <div class="project-link">Материалы: <a href="https://drive.google.com/drive/folders/1P36AMaOyKfvZLIlaf1O4zmO0tHoda_XF" target="_blank">питч-дек</a></div>
+                </div>
+
+                <div class="info-box">
+                    <strong>CitySquash</strong> – повторное рассмотрение / наблюдение. Проект качественный, но с неконкурентной доходностью для частного капитала. Материалы будут повторно направлены, в т.ч. для обсуждения на внутреннем ИК. <a href="https://t.me/c/1694721055/4433" target="_blank">Ссылка</a>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Встречи с проектами</h3>
+                <div class="item">Школа MILC</div>
+                <div class="item">Baden Istra</div>
+                <div class="item">Мир Девелопмент</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Отказы</h3>
+                <div class="item">Visiology #venture по причине длительного срока окупаемости (4 года)</div>
+                <div class="item">Склады Шеринг — отказ по причине несоответствия минимальному чеку фонда (запрос на инвестиции 12,5 млн ₽)</div>
+            </div>
+        </div>
+
+        <!-- УПАКОВКА -->
+        <div class="section">
+            <h2 class="section-title">Упаковка</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Мир Девелопмент (г. Сургут)</h3>
+                <div class="item">Получено банковское заключение, предлагается схема прямого займа на ИП директора</div>
+                <div class="item">В работе — обсуждение условий с банком, передача материалов на независимую оценку</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Школа Milc</h3>
+                <div class="item">Проведен анализ договоров с застройщиком, выявлены ограничения по целевому использованию объекта (школа/дошкольное учреждение сроком 10 лет)</div>
+                <div class="item">Поставлена задача пересчитать экономику сделки с учетом структурирования через АО</div>
+                <div class="item">Риски — перенос сроков продажи из-за отсутствия межевания земельного участка; необходимость фиксации условий аренды с оператором школы до сделки</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">ГАБ Ташкент</h3>
+                <div class="item">Определена дорожная карта с партнером, согласовано распределение зон ответственности</div>
+                <div class="item">Подтверждена готовность начать сбор средств</div>
+                <div class="item">Рассматриваются варианты структурирования через АО либо прямую покупку облигаций после поступления средств в Узбекистан</div>
+                <div class="item">В работе — выбор оптимальной юридической схемы привлечения и размещения средств</div>
+            </div>
+        </div>
+
+        <!-- ПОРТФЕЛЬНЫЕ КОМПАНИИ -->
+        <div class="section">
+            <h2 class="section-title">Портфельные компании</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Технопарк-2</h3>
+                <div class="item">Выплачены дивиденды с арендного потока за 4 кв. 2025 года</div>
+                <div class="item">В работе – расчет доли выплат (проценты / тело), уплата НДФЛ по инвесторам‑физлицам</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">FaceRoom</h3>
+                <div class="item">Опубликован ежемесячный отчет по проекту</div>
+                <div class="item">Выставили обе студии на продажу и активно следим за откликами</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Дома в Ульяновске</h3>
+                <div class="item">Денежного потока нет из-за срыва ипотечных сделок (изменение условий семейной ипотеки)</div>
+                <div class="item">Ожидается отчет от проекта и платформы</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Zanoza</h3>
+                <div class="item">Уточнена структура займов: основной объем — собственные средства проекта, внешний долг минимальный</div>
+                <div class="item">Существенного риска субсидиарной ответственности не выявлено</div>
+                <div class="item">Инвесторы не выразили готовность входить в капитал</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Бани ЕрмолаевЪ</h3>
+                <div class="item">Ожидаем отчет PnL за январь 25 февраля</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Moneybox</h3>
+                <div class="item">Отчет ожидается к публикации</div>
+                <div class="item">Есть замечания инвесторов к качеству финансовой информации – требуется контроль адекватности раскрытия</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">IMoped</h3>
+                <div class="item">Завершили смену юр. адреса</div>
+                <div class="item">Следующая задача: смена ГД</div>
+            </div>
+        </div>
+
+        <!-- ФИНАНСОВЫЙ РЕЗУЛЬТАТ -->
+        <div class="financial-summary">
+            <h2 class="section-title" style="margin-bottom: 30px;">Итоги недели: финансовый результат</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Поступления</h3>
+                <div class="financial-row">
+                    <span class="financial-label">Продажа</span>
+                    <span class="financial-value positive">250 000 ₽</span>
+                </div>
+                <div class="info-box" style="margin-top: 8px; margin-bottom: 12px;">
+                    PDP Зяблина
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Продление (плановые платежи в рамках рассрочки)</span>
+                    <span class="financial-value positive">325 000 ₽</span>
+                </div>
+                <div class="info-box" style="margin-top: 8px; margin-bottom: 12px;">
+                    Гуляев 225 000 ₽, Борисов 100 000 ₽
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Комиссия</span>
+                    <span class="financial-value">0 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Инвест Тур</span>
+                    <span class="financial-value positive">150 000 ₽</span>
+                </div>
+                <div class="info-box" style="margin-top: 8px; margin-bottom: 12px;">
+                    ИП Григорьев
+                </div>
+                <div class="financial-row total-row">
+                    <span class="financial-label">Всего поступлений</span>
+                    <span class="financial-value positive">725 000 ₽</span>
+                </div>
+            </div>
+
+            <div class="subsection" style="margin-top: 30px;">
+                <h3 class="subsection-title">Операционные расходы</h3>
+                <div class="financial-row">
+                    <span class="financial-label">ФОТ команды</span>
+                    <span class="financial-value">0 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Налоги</span>
+                    <span class="financial-value">12,24 ₽</span>
+                </div>
+                <div class="info-box" style="margin-top: 8px; margin-bottom: 12px;">
+                    Пени
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Производственные расходы</span>
+                    <span class="financial-value">435 ₽</span>
+                </div>
+                <div class="info-box" style="margin-top: 8px; margin-bottom: 12px;">
+                    Доставка
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Инвест Тур</span>
+                    <span class="financial-value">90 000 ₽</span>
+                </div>
+                <div class="info-box" style="margin-top: 8px; margin-bottom: 12px;">
+                    Аванс 50%
+                </div>
+                <div class="financial-row total-row">
+                    <span class="financial-label">Всего расходов</span>
+                    <span class="financial-value negative">90 447 ₽</span>
+                </div>
+            </div>
+
+            <div class="financial-row total-row" style="margin-top: 30px; background: rgba(52, 211, 153, 0.2);">
+                <span class="financial-label">Чистый денежный поток</span>
+                <span class="financial-value positive">634 553 ₽</span>
+            </div>
+
+            <div class="financial-row total-row" style="margin-top: 20px; background: rgba(139, 92, 246, 0.25);">
+                <span class="financial-label">Остаток денежных средств</span>
+                <span class="financial-value">665 379 ₽</span>
+            </div>
+        </div>
+
+        <!-- ПРОДЛЕНИЯ -->
+        <div class="section">
+            <h2 class="section-title">Продления</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Ожидание оплаты в феврале</h3>
+                <div class="item">Борисов Д. <span class="metric">700 000 ₽</span></div>
+                <div class="item">Яхияев Д. (2/4) <span class="metric">$3 000</span></div>
+                <div class="item">Лоскутов В. (2/2) <span class="metric">500 000 ₽</span></div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Поступления по продлениям</h3>
+                <div class="item">Борисов Д. <span class="metric positive">100 000 ₽</span></div>
+                <div class="item">Гуляев Н. (3/4) <span class="metric positive">225 000 ₽</span></div>
+            </div>
+        </div>
+
+        <!-- ЗАДОЛЖЕННОСТЬ ПО ОПЛАТЕ -->
+        <div class="section">
+            <h2 class="section-title">Задолженность по оплате</h2>
+            <div class="subsection">
+                <div class="item">Гасанов М. <span class="metric status-negative">500 000 ₽</span> (01.02)</div>
+                <div class="item">Ефимов А. <span class="metric status-negative">200 000 ₽</span></div>
+                <div class="item">Шурыгин И. <span class="metric status-negative">562 500 ₽</span></div>
+                <div class="item" style="margin-top: 15px;">Общая задолженность <span class="red-alert">1 262 500 ₽</span></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
